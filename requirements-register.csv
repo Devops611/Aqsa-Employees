@@ -1,0 +1,104 @@
+ID,Requirement,Status
+AQW-001,Homepage,PARTIAL_PREVIEW
+AQW-002,About Us,PARTIAL_PREVIEW
+AQW-003,Our Services,PARTIAL_PREVIEW
+AQW-004,Our Clients,PARTIAL_PREVIEW
+AQW-005,Delivery Riders,PARTIAL_PREVIEW
+AQW-006,Delivery Drivers,PARTIAL_PREVIEW
+AQW-007,Manpower Solutions,PARTIAL_PREVIEW
+AQW-008,Fleet & Workforce,PARTIAL_PREVIEW
+AQW-009,Vacancies,PARTIAL_PREVIEW
+AQW-010,Join Our Team,PARTIAL_PREVIEW
+AQW-011,Online Job Application,PARTIAL_PREVIEW
+AQW-012,Application Tracking,PENDING
+AQW-013,Become a Partner,PENDING
+AQW-014,Request Manpower,PENDING
+AQW-015,News & Announcements,PARTIAL_PREVIEW
+AQW-016,Photos,PARTIAL_PREVIEW
+AQW-017,FAQ,PARTIAL_PREVIEW
+AQW-018,Contact Us,PARTIAL_PREVIEW
+AQW-019,Live Chat & WhatsApp,PENDING
+AQW-020,Employee Portal Access,PENDING
+AQW-021,Privacy Policy,PENDING
+AQW-022,Terms & Conditions,PENDING
+AQW-023,Multilingual System,PARTIAL_PREVIEW
+AQW-024,Website Content Management,PENDING
+AQW-025,ERP API Integration,PENDING
+AQW-026,SEO & Analytics,PENDING
+AQW-027,Security & Performance,PARTIAL_PREVIEW
+AQW-028,Smart Applicant Dashboard,PENDING
+AQW-029,Recruitment FAQ,PARTIAL_PREVIEW
+AQW-030,Vacancy Search & Filter,PENDING
+AQW-031,Dynamic Job Requirements,PENDING
+AQW-032,Mobile Camera Photo Capture,PARTIAL_PREVIEW
+AQW-033,Application Correction Request,PENDING
+AQW-034,Application Withdrawal,PENDING
+AQW-035,Interview Rescheduling,PENDING
+AQW-036,Offer Letter Portal,PENDING
+AQW-037,Recruitment Helpdesk,PENDING
+AQW-038,Candidate Reapplication,PENDING
+AQW-039,Recruitment Campaign QR,PENDING
+AQW-040,Accessibility Settings,PARTIAL_PREVIEW
+AQW-041,Website Maintenance Mode,PENDING
+AQW-042,ERP Connection Health Monitor,PENDING
+AQW-043,Failed Application Retry Queue,PENDING
+AQW-044,Recruitment Data Privacy Center,PENDING
+AQW-045,Website Content Version History,PENDING
+AQW-046,Dynamic Homepage Banner Management,PENDING
+AQW-047,Corporate Client Inquiry Tracking,PENDING
+AQW-048,Partner-specific Recruitment Campaign,PENDING
+AQW-049,Website Announcement Bar,PENDING
+AQW-050,Emergency Notice Management,PENDING
+AQW-051,Dynamic Company Statistics,PENDING
+AQW-052,Multilingual Content Editor,PENDING
+AQW-053,Mobile Sticky Action Bar,PENDING
+AQW-054,Website Global Search,PARTIAL_PREVIEW
+AQW-055,Recruitment Form Auto-save,PENDING
+AQW-056,Broken Link Monitoring,PENDING
+AQW-057,Website Content Approval Workflow,PENDING
+AQW-058,Automated Website Backup,PENDING
+AQW-059,Integration Error Dashboard,PENDING
+AQW-060,Website Feature Enable / Disable,PENDING
+AQW-061,Corporate Client Portal,PENDING
+AQW-062,Client Manpower Request Tracking,PENDING
+AQW-063,Partner-specific Access Control,PENDING
+AQW-064,Dynamic Recruitment Eligibility,PENDING
+AQW-065,Family Residence Workflow,PARTIAL_PREVIEW
+AQW-066,Work Authorization Verification,PARTIAL_PREVIEW
+AQW-067,Joining Availability Management,PARTIAL_PREVIEW
+AQW-068,Candidate Profile Completeness,PENDING
+AQW-069,Applicant Notification Preferences,PENDING
+AQW-070,Application Status Timeline,PENDING
+AQW-071,Candidate Document Expiry Alerts,PENDING
+AQW-072,Recruitment Fraud Reporting,PENDING
+AQW-073,Secure Applicant Account Recovery,PENDING
+AQW-074,Multilingual Translation Management,PENDING
+AQW-075,Corporate Media Library,PENDING
+AQW-076,Image Optimization Engine,PENDING
+AQW-077,API Version Management,PENDING
+AQW-078,ERP Synchronization Reconciliation,PENDING
+AQW-079,Website Disaster Recovery,PENDING
+AQW-080,Automated Regression Testing,PENDING
+AQW-081,Group Company Management,PARTIAL_PREVIEW
+AQW-082,Unified Login Menu,PARTIAL_PREVIEW
+REC-F01,Position Dropdown,PARTIAL_PREVIEW
+REC-F02,Profile Photo Upload & Preview,PARTIAL_PREVIEW
+REC-F03,Personal Information,PARTIAL_PREVIEW
+REC-F04,Qatar Residency & Visa Information,PARTIAL_PREVIEW
+REC-F05,Driving Licence Information,PARTIAL_PREVIEW
+REC-F06,Previous Delivery Experience,PARTIAL_PREVIEW
+REC-F07,CV Upload,PARTIAL_PREVIEW
+REC-F08,Secure Document Upload After Shortlisting,PENDING
+REC-F09,Mobile OTP Verification,PENDING
+REC-F10,Duplicate Application Prevention,PENDING
+REC-F11,Save Draft & Continue Later,PENDING
+REC-F12,Application Tracking,PENDING
+REC-F13,WhatsApp & Email Notification,PENDING
+REC-F14,Interview Booking,PENDING
+REC-F15,Application Receipt PDF,PENDING
+REC-F16,QR Code Application Reference,PENDING
+REC-F17,Referral System,PARTIAL_PREVIEW
+REC-F18,AI CV Parsing,PENDING
+REC-F19,Talent Pool,PARTIAL_PREVIEW
+REC-F20,Five-Language Support,PARTIAL_PREVIEW
+REC-F21,Existing ERP Integration,PENDING

@@ -1,0 +1,32 @@
+
+> al-aqsa-qatar@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: routes and fail closed API
+ok 1 - routes and fail closed API
+  ---
+  duration_ms: 152.74703
+  type: 'test'
+  ...
+# Subtest: expanded routes and staging restrictions
+ok 2 - expanded routes and staging restrictions
+  ---
+  duration_ms: 142.446839
+  type: 'test'
+  ...
+# Subtest: deployment health and indexing guard
+ok 3 - deployment health and indexing guard
+  ---
+  duration_ms: 8.187162
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 426.607899

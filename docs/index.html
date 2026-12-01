@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AL AQSA QATAR — Documentation Portal</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+      --gold: #fbbf24;
+      --gold-dark: #b45309;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 3rem 1.5rem;
+    }
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      background: var(--gold);
+      color: #000;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+    }
+    .bundle-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.1);
+    }
+    .bundle-info h3 {
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+    .bundle-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: var(--card-hover);
+      border-color: var(--muted);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+    }
+    .btn-gold:hover {
+      background: #fde047;
+    }
+    footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="hero">
+      <span class="badge">Official Architecture & Product Deliverables</span>
+      <h1>AL AQSA QATAR Documentation Hub</h1>
+      <p class="lead">Complete technical documentation, functional product requirements, and system design specifications for the AL AQSA QATAR logistics and recruitment platform.</p>
+      <div>
+        <a href="/en" class="btn btn-outline">← Back to Main Website</a>
+      </div>
+    </div>
+
+    <!-- 1-Click All-in-One Download -->
+    <div class="bundle-banner">
+      <div class="bundle-info">
+        <h3>📦 Download All Documentation (.ZIP)</h3>
+        <p>Includes PRD (.md &amp; .html), System Design (.md &amp; .html), and 104-item Requirements Register (.csv)</p>
+      </div>
+      <div>
+        <a href="/docs/al-aqsa-documentation.zip" class="btn btn-gold" download>
+          ⬇️ Download Complete ZIP Archive
+        </a>
+      </div>
+    </div>
+
+    <!-- Grid of Deliverables -->
+    <div class="grid">
+      <!-- PRD Card -->
+      <div class="card">
+        <div>
+          <div class="card-tag">Product Document</div>
+          <h2>Product Requirements Document (PRD)</h2>
+          <p>Comprehensive functional and non-functional specifications, user personas (riders, drivers, corporate clients, HR), 4-stage recruitment intake workflows, and Qatar regulatory compliance gates.</p>
+        </div>
+        <div class="actions">
+          <a href="/docs/PRD.html" class="btn btn-primary">📖 View in Browser</a>
+          <a href="/docs/PRD.md" class="btn btn-outline" download>📥 Download Markdown</a>
+        </div>
+      </div>
+
+      <!-- System Design Card -->
+      <div class="card">
+        <div>
+          <div class="card-tag">Engineering Document</div>
+          <h2>System Design Document (SDD)</h2>
+          <p>Multi-tier distributed architecture, Mermaid component and sequence diagrams, PostgreSQL 16 entity-relationship schemas, fail-closed integration boundaries, security headers, and Docker containerization.</p>
+        </div>
+        <div class="actions">
+          <a href="/docs/SYSTEM_DESIGN.html" class="btn btn-primary">📖 View in Browser</a>
+          <a href="/docs/SYSTEM_DESIGN.md" class="btn btn-outline" download>📥 Download Markdown</a>
+        </div>
+      </div>
+
+      <!-- Requirements Register Card -->
+      <div class="card">
+        <div>
+          <div class="card-tag">Traceability Matrix</div>
+          <h2>Requirements Register (CSV)</h2>
+          <p>Complete traceability spreadsheet containing all 104 requirement rows (AQW-001 through AQW-082 and REC-F01 through REC-F21) with current staging preview vs. production readiness status.</p>
+        </div>
+        <div class="actions">
+          <a href="/docs/requirements-register.csv" class="btn btn-outline" download>📥 Download CSV Register</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>AL AQSA QATAR Delivery &amp; Workforce Solutions &bull; State of Qatar &bull; Staging Edition v1.0.0</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Design Document (SDD) | AL AQSA QATAR Documentation</title>
+  <style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #0284c7;
+  --border: #334155;
+  --gold: #fbbf24;
+  --code-bg: #0b1120;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+    --border: #e2e8f0;
+    --gold: #d97706;
+    --code-bg: #f1f5f9;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  padding: 2.5rem 1rem;
+}
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+header {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  background: var(--gold);
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.btn-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--accent); color: #0b1120; }
+.btn-primary:hover { background: #7dd3fc; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: var(--code-bg); }
+h1 { font-size: 2.2rem; color: var(--text); margin-bottom: 0.5rem; line-height: 1.25; }
+h2 { font-size: 1.5rem; color: var(--accent); margin: 2.2rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+h3 { font-size: 1.2rem; color: var(--gold); margin: 1.5rem 0 0.75rem; }
+h4 { font-size: 1.05rem; color: var(--text); margin: 1.25rem 0 0.5rem; }
+p, ul, ol { margin-bottom: 1rem; }
+ul, ol { padding-left: 1.75rem; }
+li { margin-bottom: 0.35rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+th, td { padding: 0.75rem 1rem; border: 1px solid var(--border); text-align: left; }
+th { background: var(--code-bg); color: var(--accent); font-weight: 600; }
+tr:nth-child(even) { background: rgba(125,125,125,0.03); }
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+code { background: var(--code-bg); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.88em; color: var(--accent); }
+pre { background: var(--code-bg); padding: 1.25rem; border-radius: 8px; overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; color: inherit; font-size: 0.9rem; line-height: 1.5; }
+.mermaid { background: var(--code-bg); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; border: 1px solid var(--border); display: flex; justify-content: center; }
+blockquote { border-left: 4px solid var(--accent); padding-left: 1rem; color: var(--muted); margin: 1.25rem 0; font-style: italic; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+@media print {
+  body { background: white; color: black; padding: 0; }
+  .container { border: none; box-shadow: none; max-width: 100%; padding: 0; }
+  .btn-group, .no-print { display: none !important; }
+  h2 { border-color: #ccc; color: #0284c7; }
+  th { background: #f0f0f0; color: black; }
+  td, th { border-color: #ddd; }
+}
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Official Documentation</span>
+        <h1 style="margin-top:0.5rem; font-size:1.8rem;">System Design Document (SDD)</h1>
+      </div>
+      <div class="btn-group no-print">
+        <a class="btn btn-primary" href="/docs/SYSTEM_DESIGN.md" download>📥 Download Markdown (.md)</a>
+        <button class="btn btn-outline" onclick="window.print()">🖨️ Print / Save as PDF</button>
+        <a class="btn btn-outline" href="/docs/">📚 Docs Hub</a>
+      </div>
+    </header>
+    <main>
+      <h1>AL AQSA QATAR — System Design Document (SDD)</h1>
+<p><strong>Document Version:</strong> 1.0.0  </p>
+<p><strong>Target Platform:</strong> AL AQSA QATAR Web & Enterprise Logistics Ecosystem  </p>
+<p><strong>Architecture Type:</strong> Multi-tier Distributed Architecture with Secure Integration Boundary  </p>
+<p><strong>Status:</strong> Approved for Staging / Implementation Blueprint  </p>
+<p><strong>Last Updated:</strong> November 2026  </p>
+<hr>
+<h2>1. System Architecture Overview</h2>
+<p>The AL AQSA QATAR digital infrastructure is structured as a decoupled multi-tier architecture designed for high security, horizontal scalability, and zero external dependency risk.</p>
+<div class="mermaid">
+flowchart TD
+    subgraph ClientLayer["Client Layer (Browsers & Devices)"]
+        Browser["Desktop & Mobile Web (SPA)<br/>HTML5 / CSS3 / Vanilla JS"]
+        MobileApp["Capacitor 7 Native Apps<br/>Delivery Rider & Management"]
+    end
+
+    subgraph EdgeLayer["Edge / Web Serving Gateway (Port 3000)"]
+        NodeServer["Node.js Native HTTP Engine (v24)<br/>server.mjs"]
+        SecurityHeaders["Security & CSP Filter<br/>X-Robots, DENY, nosniff"]
+        StaticAssets["Static Asset Router<br/>app.js, style.css, hero.svg"]
+    end
+
+    subgraph SecurityBoundary["Integration Boundary & Adapter"]
+        Adapter["Secure ERP Integration Bridge<br/>/api/v1/* (Staging: Fail-Closed 503)"]
+        AuthService["SMS/WhatsApp OTP Provider<br/>(Future Production Gateway)"]
+    end
+
+    subgraph ERPLayer["Core ERP Backend & Storage"]
+        FastAPI["Python 3.11 FastAPI REST & WS<br/>AsyncPG & SQLAlchemy 2.0"]
+        Postgres[(PostgreSQL 16 Enterprise DB<br/>Multi-tenant Partitioning)]
+        RedisStore[(Redis Cache & Session Queue)]
+        S3Storage[(Encrypted Document Vault<br/>Resumes, QID Scans, Photos)]
+    end
+
+    Browser -->|HTTP/HTTPS| NodeServer
+    MobileApp -->|Capacitor Bridge| NodeServer
+    NodeServer --> SecurityHeaders
+    SecurityHeaders --> StaticAssets
+    NodeServer -->|Internal Proxy| Adapter
+    Adapter -.->|Encrypted mTLS| FastAPI
+    Adapter -.-> AuthService
+    FastAPI --> Postgres
+    FastAPI --> RedisStore
+    FastAPI --> S3Storage
+</div>
+<hr>
+<h2>2. Component & Subsystem Design</h2>
+<h3>2.1 Web Presentation Engine (<code>server.mjs</code> + <code>public/</code>)</h3>
+<ul>
+<li><strong>Server Core:</strong> Built entirely on Node.js core modules (<code>node:http</code>, <code>node:fs/promises</code>, <code>node:url</code>). Runs without third-party npm packages, eliminating supply-chain vulnerabilities.</li>
+<li><strong>Client Execution:</strong> Single-page reactive application (<code>public/app.js</code>) utilizing standard Web APIs (DOM, <code>fetch</code>, <code>URL.createObjectURL</code>, <code>localStorage</code>).</li>
+<li><strong>Dynamic Content Injection:</strong> The server dynamically injects locale-specific metadata (<code>lang="ar" dir="rtl"</code>) on the initial HTML request before browser rendering, avoiding layout flash.</li>
+</ul>
+<h3>2.2 Security Boundary & Fail-Closed Logic</h3>
+<p>To safeguard corporate systems during staging, the application enforces a strict <strong>fail-closed integration boundary</strong>:</p>
+<ul>
+<li><code>/healthz</code>: Exposes live operational readiness without disclosing internal system states.</li>
+<li><code>/api/v1/integration/status</code>: Returns <code>{ "connected": false, "submissionEnabled": false }</code> to signal inactive synchronization.</li>
+<li><code>/api/*</code>: Explicitly rejects incoming requests with <code>503 Service Unavailable</code> or <code>405 Method Not Allowed</code>, ensuring no partial, unvalidated data reaches production queues.</li>
+</ul>
+<hr>
+<h2>3. End-to-End Sequence Workflows</h2>
+<h3>3.1 Candidate Recruitment Submission (Target Production Flow)</h3>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Applicant as Candidate (Browser/Mobile)
+    participant WebServer as Node.js Web Gateway
+    participant Adapter as ERP Secure Bridge
+    participant OTP as SMS / WhatsApp Gateway
+    participant ERP as Enterprise ERP Engine
+    participant DB as PostgreSQL 16 DB
+
+    Applicant->>WebServer: Step 1-3: Fill details, photo, residency & experience
+    Applicant->>WebServer: Step 4: Request Mobile OTP Verification
+    WebServer->>Adapter: POST /api/v1/auth/otp/request
+    Adapter->>OTP: Dispatch 6-digit OTP code to phone
+    OTP-->>Applicant: SMS with verification code
+    Applicant->>WebServer: Submit form with OTP code
+    WebServer->>Adapter: POST /api/v1/applications (Payload + OTP)
+    Adapter->>Adapter: Validate OTP & Deduplicate QID/Phone
+    alt Verification Successful
+        Adapter->>ERP: Ingest validated candidate record
+        ERP->>DB: INSERT into candidates & applications
+        ERP-->>Adapter: Return Application Ref & Timestamp
+        Adapter-->>WebServer: HTTP 201 Created (Ref: AQ-2026-XXXX)
+        WebServer-->>Applicant: Display Success Screen & Downloadable PDF Receipt
+    else Verification Failed
+        Adapter-->>WebServer: HTTP 400 Invalid OTP / Duplicate Application
+        WebServer-->>Applicant: Display friendly error message
+    end
+</div>
+<h3>3.2 Corporate Manpower Request Workflow</h3>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Client as Corporate Client (Snoonu/Talabat)
+    participant WebServer as Node.js Web Gateway
+    participant Adapter as ERP Secure Bridge
+    participant ERP as Enterprise ERP Engine
+    participant Sales as Sales & Operations Desk
+
+    Client->>WebServer: POST /en/business/request-manpower (Fleet Requirements)
+    WebServer->>Adapter: POST /api/v1/business/inquiries
+    Adapter->>ERP: Record Corporate Inquiry
+    ERP->>Sales: Notify Operations Team (Lead Dashboard)
+    ERP-->>WebServer: Acknowledgment Token
+    WebServer-->>Client: Display Confirmation with Tracking ID
+</div>
+<hr>
+<h2>4. Data Models & Entity Relationships</h2>
+<p>The core database operates on PostgreSQL 16 with strong relational constraints and multi-tenant partitioning.</p>
+<div class="mermaid">
+erDiagram
+    CANDIDATE ||--o{ APPLICATION : submits
+    APPLICATION ||--o{ DOCUMENT : contains
+    APPLICATION ||--o{ VERIFICATION_LOG : tracks
+    CORPORATE_CLIENT ||--o{ MANPOWER_REQUEST : files
+
+    CANDIDATE {
+        uuid id PK
+        string full_name
+        string mobile_phone UK
+        string whatsapp_phone
+        string email
+        string nationality
+        string current_country
+        string current_city
+        string preferred_language
+        timestamp created_at
+    }
+
+    APPLICATION {
+        uuid id PK
+        uuid candidate_id FK
+        string application_number UK
+        string position_category
+        string residency_status
+        string qid_number
+        date qid_expiry
+        string driving_licence_type
+        date licence_expiry
+        int experience_years
+        string application_status
+        boolean talent_pool_consent
+        timestamp submitted_at
+    }
+
+    DOCUMENT {
+        uuid id PK
+        uuid application_id FK
+        string document_type
+        string file_path_vault
+        string mime_type
+        int file_size_bytes
+        timestamp uploaded_at
+    }
+
+    VERIFICATION_LOG {
+        uuid id PK
+        uuid application_id FK
+        string verification_channel
+        string otp_hash
+        boolean is_verified
+        timestamp verified_at
+    }
+
+    CORPORATE_CLIENT {
+        uuid id PK
+        string company_name
+        string commercial_registration_no
+        string contact_person
+        string contact_email
+        string contact_phone
+    }
+
+    MANPOWER_REQUEST {
+        uuid id PK
+        uuid client_id FK
+        string role_required
+        int quantity_requested
+        string deployment_urgency
+        string status
+        timestamp requested_at
+    }
+</div>
+<hr>
+<h2>5. Security & Privacy Architecture</h2>
+<h3>5.1 Defense-in-Depth Implementation</h3>
+<ol>
+<li><strong>HTTP Security Headers:</strong></li>
+</ol>
+<p>   - <code>Content-Security-Policy</code>: Strictly disallows unauthorized inline scripts, styles, and remote iframe embedding.</p>
+<p>   - <code>X-Frame-Options: DENY</code>: Blocks clickjacking attacks.</p>
+<p>   - <code>X-Content-Type-Options: nosniff</code>: Prevents MIME-confusion exploits.</p>
+<ol>
+<li><strong>Data Minimization & Memory Safety:</strong></li>
+</ol>
+<p>   - Client-side image previews allocate temporary object URLs revoked immediately via <code>URL.revokeObjectURL(blob)</code> upon form reset or submission.</p>
+<p>   - No sensitive personally identifiable information (PII) is cached in persistent unencrypted browser storage.</p>
+<ol>
+<li><strong>Fail-Closed API Gateway:</strong></li>
+</ol>
+<p>   - Production database credentials and ERP connection strings are never exposed to public frontend code. All internal communications occur via authenticated private network proxies.</p>
+<hr>
+<h2>6. Deployment & Infrastructure Architecture</h2>
+<h3>6.1 Containerized Deployment (<code>Dockerfile</code> & <code>compose.yaml</code>)</h3>
+<ul>
+<li><strong>Base Image:</strong> Minimal <code>node:22-bookworm-slim</code> for lightweight footprint and minimal attack surface.</li>
+<li><strong>Privilege Dropping:</strong> Runs strictly under unprivileged user <code>node:node</code>.</li>
+<li><strong>Hardening Flags:</strong></li>
+</ul>
+<p>  - <code>read_only: true</code> container root filesystem.</p>
+<p>  - <code>cap_drop: [ALL]</code> to drop all Linux kernel capabilities.</p>
+<p>  - <code>security_opt: [no-new-privileges:true]</code>.</p>
+<ul>
+<li><strong>Health Monitoring:</strong> Built-in <code>HEALTHCHECK</code> pinging <code>/healthz</code> every 30 seconds.</li>
+</ul>
+<h3>6.2 Reverse Proxy & TLS Termination</h3>
+<pre><code class="language-text">[Internet / HTTPS 443] 
+       │
+   [NGINX / Cloudflare TLS Reverse Proxy]
+       │
+[Local Loopback 127.0.0.1:3000] ──&gt; [Node.js Container / PM2 Service]</code></pre>
+<ul>
+<li>Real IP preservation via <code>X-Forwarded-For</code> and <code>X-Real-IP</code>.</li>
+<li>Automatic gzip/brotli static compression.</li>
+<li>Dedicated rate-limiting zones for <code>/api/</code> submission endpoints.</li>
+</ul>
+    </main>
+    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem;">
+      <p>AL AQSA QATAR Logistics & Workforce Solutions &bull; Confidential & Proprietary</p>
+    </footer>
+  </div>
+</body>
+</html>

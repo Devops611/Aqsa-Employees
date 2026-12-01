@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Requirements Document (PRD) | AL AQSA QATAR Documentation</title>
+  <style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #0284c7;
+  --border: #334155;
+  --gold: #fbbf24;
+  --code-bg: #0b1120;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+    --border: #e2e8f0;
+    --gold: #d97706;
+    --code-bg: #f1f5f9;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  padding: 2.5rem 1rem;
+}
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+header {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  background: var(--gold);
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.btn-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--accent); color: #0b1120; }
+.btn-primary:hover { background: #7dd3fc; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: var(--code-bg); }
+h1 { font-size: 2.2rem; color: var(--text); margin-bottom: 0.5rem; line-height: 1.25; }
+h2 { font-size: 1.5rem; color: var(--accent); margin: 2.2rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+h3 { font-size: 1.2rem; color: var(--gold); margin: 1.5rem 0 0.75rem; }
+h4 { font-size: 1.05rem; color: var(--text); margin: 1.25rem 0 0.5rem; }
+p, ul, ol { margin-bottom: 1rem; }
+ul, ol { padding-left: 1.75rem; }
+li { margin-bottom: 0.35rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+th, td { padding: 0.75rem 1rem; border: 1px solid var(--border); text-align: left; }
+th { background: var(--code-bg); color: var(--accent); font-weight: 600; }
+tr:nth-child(even) { background: rgba(125,125,125,0.03); }
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+code { background: var(--code-bg); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.88em; color: var(--accent); }
+pre { background: var(--code-bg); padding: 1.25rem; border-radius: 8px; overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border); }
+pre code { background: none; padding: 0; color: inherit; font-size: 0.9rem; line-height: 1.5; }
+.mermaid { background: var(--code-bg); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; border: 1px solid var(--border); display: flex; justify-content: center; }
+blockquote { border-left: 4px solid var(--accent); padding-left: 1rem; color: var(--muted); margin: 1.25rem 0; font-style: italic; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+@media print {
+  body { background: white; color: black; padding: 0; }
+  .container { border: none; box-shadow: none; max-width: 100%; padding: 0; }
+  .btn-group, .no-print { display: none !important; }
+  h2 { border-color: #ccc; color: #0284c7; }
+  th { background: #f0f0f0; color: black; }
+  td, th { border-color: #ddd; }
+}
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Official Documentation</span>
+        <h1 style="margin-top:0.5rem; font-size:1.8rem;">Product Requirements Document (PRD)</h1>
+      </div>
+      <div class="btn-group no-print">
+        <a class="btn btn-primary" href="/docs/PRD.md" download>📥 Download Markdown (.md)</a>
+        <button class="btn btn-outline" onclick="window.print()">🖨️ Print / Save as PDF</button>
+        <a class="btn btn-outline" href="/docs/">📚 Docs Hub</a>
+      </div>
+    </header>
+    <main>
+      <h1>AL AQSA QATAR — Product Requirements Document (PRD)</h1>
+<p><strong>Document Version:</strong> 1.0.0  </p>
+<p><strong>Product Name:</strong> AL AQSA QATAR Web & Recruitment Ecosystem  </p>
+<p><strong>Target Market:</strong> State of Qatar (Logistics, Delivery & Corporate Manpower Solutions)  </p>
+<p><strong>Status:</strong> Staging Preview / Production Gatekeeping  </p>
+<p><strong>Author:</strong> Engineering & Product Architecture Team  </p>
+<p><strong>Last Updated:</strong> November 2026  </p>
+<hr>
+<h2>1. Executive Summary & Vision</h2>
+<h3>1.1 Business Background</h3>
+<p>AL AQSA QATAR is a premier delivery logistics and workforce solutions enterprise operating in the State of Qatar. The organization powers last-mile delivery services for major regional delivery operators (including <strong>Snoonu</strong>, <strong>Talabat</strong>, <strong>Keeta</strong>, and <strong>Rafeeq</strong>) and supplies corporate clients with vetted logistics workforce personnel, including motorcycle couriers and light vehicle delivery drivers.</p>
+<h3>1.2 Product Vision</h3>
+<p>The AL AQSA QATAR digital platform serves as the central corporate gateway and automated talent acquisition engine. Its core objectives are:</p>
+<ol>
+<li><strong>Corporate Authority & Visibility:</strong> Deliver an authoritative web presence for clients and partners across Qatar.</li>
+<li><strong>High-Conversion Candidate Funnel:</strong> Provide a mobile-first, multi-lingual, multi-step job application portal tailored to multi-national delivery drivers and riders.</li>
+<li><strong>Enterprise ERP Isolation:</strong> Seamlessly bridge public applicant intake with internal enterprise resource planning (ERP) systems while preserving strict fail-closed security and data privacy.</li>
+</ol>
+<hr>
+<h2>2. User Personas & Target Audience</h2>
+<table><thead><tr>
+<th>Persona</th>
+<th>Role</th>
+<th>Key Needs & Pain Points</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Applicant (Rider/Driver)</strong></td>
+<td>Job seeker looking for delivery roles in Qatar</td>
+<td>Needs simple mobile UI, localized languages (Arabic, Urdu, Bengali, Hindi, English), photo upload from phone camera, clear application tracking.</td>
+</tr>
+<tr>
+<td><strong>Corporate Client</strong></td>
+<td>Operations managers at delivery platforms (Snoonu, Talabat, etc.)</td>
+<td>Needs fast fleet procurement, manpower request tracking, compliance and SLA assurances.</td>
+</tr>
+<tr>
+<td><strong>HR / Recruiter</strong></td>
+<td>Internal talent acquisition team</td>
+<td>Needs automated duplicate checks, QID/visa pre-screening, interview scheduling, and export to ERP without manual data entry.</td>
+</tr>
+<tr>
+<td><strong>Executive Management</strong></td>
+<td>Company leadership and board members</td>
+<td>Real-time visibility into hiring pipelines, client contracts, fleet readiness, and regulatory compliance.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>3. Scope of Release (v1.0.0 Staging vs. Phase 2 Production)</h2>
+<h3>3.1 In-Scope for Current Staging Release (v1.0.0)</h3>
+<ul>
+<li>Standalone responsive web architecture with zero external runtime dependencies.</li>
+<li>Multi-lingual shell supporting 5 languages: <strong>English</strong>, <strong>العربية (Arabic)</strong>, <strong>বাংলা (Bengali)</strong>, <strong>اردو (Urdu)</strong>, and <strong>हिन्दी (Hindi)</strong> with bidirectional RTL layout rendering for Arabic and Urdu.</li>
+<li>4-step progressive recruitment application preview form (Personal Details, Residency & QID, Licence & Experience, Review).</li>
+<li>Dynamic conditional form logic (QID validation, Qatar driving licence verification, delivery experience metrics).</li>
+<li>Local search, dark/light theme switching, and client-side photo capture.</li>
+<li>Fail-closed API stubs (<code>/healthz</code>, <code>/api/v1/integration/status</code>, <code>/api/v1/*</code>) preventing unauthorized data exfiltration or false submission feedback.</li>
+</ul>
+<h3>3.2 Out-of-Scope (Phase 2 Production Gates)</h3>
+<ul>
+<li>Live database persistence and real-time backend synchronization.</li>
+<li>SMS / WhatsApp OTP phone verification.</li>
+<li>Biometric verification and signed PDF receipt generation with dynamic QR codes.</li>
+<li>Full localization of body copywriting (content currently English-primary with localized navigation).</li>
+<li>End-to-end ERP bi-directional sync adapter.</li>
+</ul>
+<hr>
+<h2>4. Comprehensive Functional Requirements</h2>
+<h3>4.1 Corporate Web Portal (AQW-001 to AQW-025)</h3>
+<ul>
+<li><strong>AQW-001 (Homepage):</strong> High-impact hero section, value propositions, client logos, service overview tiles, and quick CTA buttons.</li>
+<li><strong>AQW-002 (About Us):</strong> Company profile, corporate mission & vision, management structure, and fleet capabilities.</li>
+<li><strong>AQW-003 (Our Services):</strong> Dedicated modules for Motorcycle Delivery, Car Delivery, Manpower Solutions, and Fleet Support.</li>
+<li><strong>AQW-004 (Our Clients):</strong> Showcase approved enterprise partnerships (Snoonu, Talabat, Keeta, Rafeeq).</li>
+<li><strong>AQW-005 to AQW-008 (Workforce & Fleet):</strong> Detailed operational breakdowns for riders, drivers, and fleet management.</li>
+<li><strong>AQW-009 & AQW-010 (Careers & Vacancies):</strong> Job vacancy category listing, requirements summary, and direct application redirection.</li>
+<li><strong>AQW-011 (Online Application):</strong> Multi-step progressive form with client-side field validation.</li>
+<li><strong>AQW-012 (Application Tracking):</strong> Public status lookup interface querying application status by reference code and phone number.</li>
+<li><strong>AQW-013 & AQW-014 (B2B Portals):</strong> Corporate manpower request form and partner onboarding request workflow.</li>
+<li><strong>AQW-015 to AQW-018 (Media & Contact):</strong> Photo gallery, announcements, interactive FAQ accordion, office location, and contact cards.</li>
+<li><strong>AQW-023 (Multilingual System):</strong> Instant locale switcher without page reloads, retaining current route state.</li>
+<li><strong>AQW-025 (ERP API Integration Boundary):</strong> Standardized REST contract specification for future ERP bridge.</li>
+</ul>
+<h3>4.2 Recruitment Engine & Application Funnel (REC-F01 to REC-F21)</h3>
+<ul>
+<li><strong>REC-F01 (Position Preselection):</strong> Auto-populate position via URL query parameters (<code>?position=motorcycle</code> or <code>?position=car</code>).</li>
+<li><strong>REC-F02 (Profile Photo Capture):</strong> HTML5 file capture with instant client-side preview and memory-safe <code>revokeObjectURL</code> cleanup.</li>
+<li><strong>REC-F03 (Personal Information):</strong> Full name, international phone with regex validation (<code>[+][1-9][0-9]{7,14}</code>), WhatsApp, nationality, current residence, and preferred language.</li>
+<li><strong>REC-F04 (Residency & Visa Workflow):</strong> Dynamic branch based on status:</li>
+</ul>
+<p>  - <em>Local Transfer:</em> Requires Qatar ID (Valid/Expired/Under Process), QID expiry date, Visa Type, and Transfer Readiness.</p>
+<p>  - <em>New Visa Required:</em> Passport validity status.</p>
+<p>  - <em>Family Residence:</em> Work authorization verification.</p>
+<ul>
+<li><strong>REC-F05 (Driving Licence Details):</strong> Qatar Motorcycle, Qatar Car, Both, Foreign, or Under Process with dynamic expiry validation.</li>
+<li><strong>REC-F06 (Delivery Experience):</strong> Years of delivery experience (0–60 years), previous operational countries, and previous delivery companies (Snoonu, Talabat, Keeta, Rafeeq, Outside Qatar).</li>
+<li><strong>REC-F07 (CV Attachment):</strong> Local client-side file upload support for PDF and DOCX documents.</li>
+<li><strong>REC-F08 to REC-F16 (Production Integration Features):</strong></li>
+</ul>
+<p>  - <em>REC-F09 (Mobile OTP):</em> Two-factor authentication via SMS/WhatsApp before final submission.</p>
+<p>  - <em>REC-F10 (Deduplication):</em> Prevent duplicate active submissions per QID / Phone number within 90 days.</p>
+<p>  - <em>REC-F15 & REC-F16 (PDF & QR):</em> Automated PDF application receipt generation with tamper-proof verification QR code.</p>
+<ul>
+<li><strong>REC-F17 (Referral Tracking):</strong> Optional corporate or employee referral code attribution.</li>
+<li><strong>REC-F19 (Talent Pool Consent):</strong> Candidate consent checkbox to store profile for future operational vacancies.</li>
+</ul>
+<hr>
+<h2>5. Non-Functional Requirements (NFR)</h2>
+<h3>5.1 Security & Compliance</h3>
+<ul>
+<li><strong>Content Security Policy (CSP):</strong> Strict whitelist (<code>default-src 'self'; img-src 'self' blob:; style-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'</code>).</li>
+<li><strong>Anti-Clickjacking:</strong> Enforce <code>X-Frame-Options: DENY</code>.</li>
+<li><strong>MIME Sniffing Prevention:</strong> <code>X-Content-Type-Options: nosniff</code>.</li>
+<li><strong>Staging Indexing Protection:</strong> Strict <code>X-Robots-Tag: noindex, nofollow</code> and <code>robots.txt</code> disallow rule.</li>
+<li><strong>Data Privacy:</strong> Full adherence to Qatar Law No. 13 of 2016 concerning Personal Data Privacy Protection. Zero PII retention on client browsers without explicit encryption.</li>
+</ul>
+<h3>5.2 Performance & Reliability</h3>
+<ul>
+<li><strong>Zero Third-Party Dependency:</strong> Web assets bundle vanilla JavaScript and modular CSS with zero external CDN dependencies.</li>
+<li><strong>First Contentful Paint (FCP):</strong> < 0.8 seconds on standard 4G mobile connections.</li>
+<li><strong>Zero Layout Shift (CLS):</strong> < 0.05 across mobile and desktop viewports.</li>
+<li><strong>High Availability Target:</strong> 99.9% uptime with automated health-check monitoring via <code>/healthz</code>.</li>
+</ul>
+<hr>
+<h2>6. Release Gates & Production Blockers</h2>
+<p>Before v1.0.0 is promoted from Staging to Production, the following criteria must be satisfied:</p>
+<ol>
+<li><strong>Legal & Branding:</strong> Replacement of temporary monogram with official Ministry-registered trademarks and approved bilingual legal copy.</li>
+<li><strong>Translation Completion:</strong> 100% Arabic and regional language translations for all submenus, FAQ answers, and service descriptions.</li>
+<li><strong>ERP Live Bridge:</strong> Deployment of the secure ERP adapter supporting transactional queues, OTP validation, and resume blob storage.</li>
+<li><strong>End-to-End Testing:</strong> Completion of the full 80-scenario regression test matrix and final sign-off by the AQSA Executive Board.</li>
+</ol>
+    </main>
+    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem;">
+      <p>AL AQSA QATAR Logistics & Workforce Solutions &bull; Confidential & Proprietary</p>
+    </footer>
+  </div>
+</body>
+</html>
